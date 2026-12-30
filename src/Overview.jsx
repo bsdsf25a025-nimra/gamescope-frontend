@@ -1,25 +1,47 @@
+import { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { games } from "./sampleData";
+
+const API = import.meta.env.VITE_API_URL || "https://gamescope-backend.vercel.app";
+
+const getJson = async (path) => {
+  const res = await fetch(API + path);
+  if (!res.ok) throw new Error("API error " + res.status);
+  return res.json();
+};
 
 export default function Overview() {
-  const totalSales = games.reduce((sum, g) => sum + g.sales, 0).toFixed(1);
-  const platforms = new Set(games.map((g) => g.platform)).size;
-  const genres = new Set(games.map((g) => g.genre)).size;
+  const [summary, setSummary] = useState(null);
+  const [top, setTop] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    Promise.all([getJson("/api/summary"), getJson("/api/top-games")])
+      .then(([s, t]) => {
+        setSummary(s);
+        setTop(t);
+      })
+      .catch((e) => setError(e.message));
+  }, []);
+
+  if (error) return <p>Could not load data: {error}</p>;
+  if (!summary) return <p>Loading...</p>;
 
   return (
     <div>
-      <h2>Overview (sample data)</h2>
-      <p>Total games: {games.length}</p>
-      <p>Total sales: {totalSales} million</p>
-      <p>Platforms: {platforms}</p>
-      <p>Genres: {genres}</p>
+      <h2>Overview</h2>
+      <p>Total games: {summary.total_games}</p>
+      <p>Total sales: {summary.total_sales} million</p>
+      <p>Platforms: {summary.platforms}</p>
+      <p>Genres: {summary.genres}</p>
+      <p>Publishers: {summary.publishers}</p>
 
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={games}>
-          <XAxis dataKey="name" />
+      <h3>Top 10 games</h3>
+      <ResponsiveContainer width="100%" height={350}>
+        <BarChart data={top}>
+          <XAxis dataKey="Name" hide />
           <YAxis />
           <Tooltip />
-          <Bar dataKey="sales" fill="#6366f1" />
+          <Bar dataKey="Global_Sales" fill="#6366f1" />
         </BarChart>
       </ResponsiveContainer>
     </div>
