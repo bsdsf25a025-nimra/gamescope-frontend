@@ -1,0 +1,21 @@
+body h1, body h2, body h3, body p, body b, body td, body th, body nav a { color: inherit; }
+
+/* 1980s: pixel aur neon */
+body[data-era="80s"] { background: #000; color: #39ff14; font-family: "Courier New", monospace; }
+body[data-era="80s"] h1 { color: #ff00cc; text-shadow: 4px 4px 0 #00e5ff; }
+body[data-era="80s"] button { background: #000; color: #39ff14; border: 3px solid #39ff14; }
+
+/* 1990s: 16-bit */
+body[data-era="90s"] { background: #2b1a6f; color: #ffe600; font-family: "Trebuchet MS", sans-serif; }
+body[data-era="90s"] h1 { color: #ff5a36; text-shadow: 3px 3px 0 #000; }
+body[data-era="90s"] button { background: #ff5a36; color: #fff; border: 3px solid #000; }
+
+/* 2000s: shiny */
+body[data-era="00s"] { background: linear-gradient(180deg, #bfe6ff, #3b82c4) fixed; color: #06243d; font-family: Verdana, sans-serif; }
+body[data-era="00s"] button { background: linear-gradient(#fff, #7cc4ff); color: #06243d; border: 1px solid #1d5c96; border-radius: 20px; }
+
+/* 2010s: clean */
+body[data-era="10s"] { background: #f8fafc; color: #1e293b; font-family: system-ui, sans-serif; }
+body[data-era="10s"] button { background: #6366f1; color: #fff; border: 0; border-radius: 6px; }
+
+button, input, select { padding: 8px 12px; margin: 4px; font: inherit; }

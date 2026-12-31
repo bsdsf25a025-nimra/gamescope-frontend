@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import TimeMachine from "./TimeMachine";
 import Overview from "./Overview";
 import Explore from "./Explore";
 import Insights from "./Insights";
@@ -21,6 +22,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <h1>GameScope</h1>
+      <TimeMachine />
       <nav style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap" }}>
         {pages.map(([path, name]) => (
           <NavLink key={path} to={path}>{name}</NavLink>
