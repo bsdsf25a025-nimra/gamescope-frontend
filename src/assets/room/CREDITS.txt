@@ -1,0 +1,7 @@
+Free files used in the 3D room
+- boombox.glb: "Boom Box" by Microsoft, CC0, from Khronos glTF Sample Assets
+- wood: ambientCG (Wood027). planks: Poly Haven (brown_planks_04). Taken from the aframe-enviropacks package
+- room-light.exr and photos: Poly Haven photos, taken from the @pmndrs/assets (CC0) and aframe-enviropacks packages
+The covers are our own designs. They are not the real game covers.
+
+3D letters: our own renders. Fonts Press Start 2P, Bungee, Goldman, Orbitron and Chakra Petch are free (OFL).

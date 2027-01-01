@@ -23,8 +23,8 @@ function Score({ label, value }) {
   }, [value]);
 
   return (
-    <div style={{ border: "3px solid currentColor", borderRadius: 8, padding: 16, minWidth: 140 }}>
-      <div style={{ fontSize: 32, fontWeight: "bold" }}>{shown.toLocaleString()}</div>
+    <div className="score">
+      <div className="number">{shown.toLocaleString()}</div>
       <div>{label}</div>
     </div>
   );
@@ -49,7 +49,7 @@ export default function Overview() {
 
   return (
     <div>
-      <h2>🏆 Scoreboard</h2>
+      <h2>Scoreboard</h2>
       <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
         <Score label="Games" value={summary.total_games} />
         <Score label="Sales (million)" value={summary.total_sales} />
@@ -58,7 +58,7 @@ export default function Overview() {
         <Score label="Publishers" value={summary.publishers} />
       </div>
 
-      <h3>🕹️ HIGH SCORES</h3>
+      <h3>High scores</h3>
       <table width="100%">
         <thead>
           <tr><th>Rank</th><th>Game</th><th>Sales (M)</th></tr>
