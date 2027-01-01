@@ -66,10 +66,10 @@ export default function Prediction() {
       <button onClick={start} disabled={spin !== null}>▶ START</button>
       <p>{message}</p>
 
-      {spin !== null && <div style={{ fontSize: 48 }}>{spin}</div>}
+      {spin !== null && <div className="result">{spin}</div>}
       {spin === null && result && (
         <>
-          <div style={{ fontSize: 48 }}>{result.predicted_sales}</div>
+          <div className="result">{result.predicted_sales}</div>
           <p>{result.unit}</p>
           <p><small>{result.note}</small></p>
         </>
