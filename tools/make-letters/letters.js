@@ -10,7 +10,7 @@ RectAreaLightUniformsLib.init();
 
 const load = (u) => new THREE.TextureLoader().loadAsync(u);
 const fonts = {};
-for (const name of ["press-start-2p", "bungee", "goldman", "orbitron"]) fonts[name] = opentype.parse(await (await fetch(`/${name}.ttf`)).arrayBuffer());
+for (const name of ["press-start-2p", "bungee", "goldman", "russo-one"]) fonts[name] = opentype.parse(await (await fetch(`/${name}.ttf`)).arrayBuffer());
 const [bumps, rough] = await Promise.all([load("/mn.jpg"), load("/mr.jpg")]);
 for (const t of [bumps, rough]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.35, 0.35); t.anisotropy = 16; }
 
@@ -47,9 +47,9 @@ scene.add(sun);
 // Each era is a different kind of game logo
 const LOOKS = {
   "80s": { font: "press-start-2p", stops: [[0, "#ffe866"], [0.66, "#ffcf2e"], [0.661, "#ff8a1e"], [0.82, "#ff8a1e"], [0.821, "#e8341c"], [1, "#e8341c"]], frame: "#1b1440", side: "#c4201a", bevel: 0.004, border: 0.075, shine: 0.45, lean: 0 },
-  "90s": { font: "bungee", stops: [[0, "#6ff3ff"], [0.45, "#4b9bff"], [0.72, "#8a4dff"], [1, "#d13bff"]], frame: "#151127", side: "#3a1a86", bevel: 0.03, border: 0.07, shine: 0.3, lean: 0.06 },
+  "90s": { font: "bungee", stops: [[0, "#18b8a6"], [1, "#0f9f90"]], frame: "#f4f1e4", side: "#5b2a86", bevel: 0.02, border: 0.07, shine: 0.5, lean: 0 },
   "00s": { font: "goldman", stops: [[0, "#ffffff"], [0.46, "#dfe3ee"], [0.5, "#9aa2b8"], [0.75, "#f4f6fb"], [1, "#c3c9d8"]], frame: "#e0202a", side: "#7d0d16", bevel: 0.03, border: 0.075, shine: 0.2, lean: 0.26 },
-  "10s": { font: "orbitron", stops: [[0, "#ffffff"], [0.16, "#8af1ff"], [0.42, "#4f7dff"], [0.6, "#c04bff"], [0.8, "#ff6ad5"], [1, "#7fd8ff"]], slant: true, frame: "#2a1b78", side: "#1b2a9c", bevel: 0.035, border: 0.06, shine: 0.16, lean: 0.2 },
+  "10s": { font: "russo-one", stops: [[0, "#ffffff"], [1, "#eef1f3"]], frame: "#0b2e4a", side: "#0b2e4a", bevel: 0.01, border: 0.03, shine: 0.6, lean: 0 },
 };
 
 function paint(look) {

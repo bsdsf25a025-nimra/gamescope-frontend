@@ -4,4 +4,4 @@ Free files used in the 3D room
 - room-light.exr and photos: Poly Haven photos, taken from the @pmndrs/assets (CC0) and aframe-enviropacks packages
 The covers are our own designs. They are not the real game covers.
 
-3D letters: our own renders. Fonts Press Start 2P, Bungee, Goldman, Orbitron and Chakra Petch are free (OFL).
+3D letters: our own renders. Fonts Press Start 2P, Bungee, Goldman and Russo One are free (OFL).
