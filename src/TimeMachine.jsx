@@ -26,8 +26,8 @@ function countGenres(games) {
 
 export default function TimeMachine({ children }) {
   const home = useLocation().pathname === "/"; // the top 5 chart is only on the first page
-  const [year, setYear] = useState(2016);
-  const [shown, setShown] = useState({ games: [], year: 2016 }); // the year on the shelves, and its games
+  const [year, setYear] = useState(1985);
+  const [shown, setShown] = useState({ games: [], year: 1985 }); // the year on the shelves, and its games
   const games = shown.games;
 
   // Get all the pictures and fonts early, so dragging the slider never waits
@@ -59,9 +59,9 @@ export default function TimeMachine({ children }) {
       </Suspense>
 
       <header className="stage">
-        <h1><img src={picture("title-" + eraOf(year))} alt="GameScope" width="709" height="482" /></h1>
-        <img className="year" src={picture(year)} alt={"Year " + year} width="652" height="482" />
-        <p className="tagline">Video game sales, 1980 to 2016</p>
+        <h1><img src={picture("title-" + eraOf(year))} alt="GameScope" width="709" height="483" /></h1>
+        <img className="year" src={picture(year)} alt={"Year " + year} width="652" height="483" />
+        <p className="tagline">16,443 video game releases, 1980 to 2016</p>
       </header>
 
       {children}
@@ -77,19 +77,19 @@ export default function TimeMachine({ children }) {
       <p className="genre-line">
         On the shelves: the top {games.length} games of {shown.year}
         <br />
-        {countGenres(games).map(([genre, n]) => <span key={genre}><i style={{ background: DOTS[genre] }} />{genre} × {n}</span>)}
+        {countGenres(games).map(([genre, n]) => <span key={genre}><i style={{ background: DOTS[genre] }} />{genre} {n}</span>)}
       </p>
       </div>
 
       {home && <div className="panel">
-        <h3>Top 5 of {shown.year} (million sold)</h3>
+        <h3 className="bar">Top 5 of {shown.year} (million sold)</h3>
         <ResponsiveContainer width="100%" height={180}>
           <BarChart data={games.slice(0, 5)}>
             <XAxis dataKey="Name" stroke="currentColor" tick={{ fontSize: 11 }} interval={0} hide={window.innerWidth < 700}
               tickFormatter={(name) => (name.length > 16 ? name.slice(0, 15) + "…" : name)} />
             <YAxis stroke="currentColor" />
             <Tooltip contentStyle={{ color: "#000" }} />
-            <Bar dataKey="Global_Sales" fill="var(--accent)" radius={[6, 6, 0, 0]} animationDuration={400} />
+            <Bar dataKey="Global_Sales" fill="var(--accent)" animationDuration={400} />
           </BarChart>
         </ResponsiveContainer>
       </div>}

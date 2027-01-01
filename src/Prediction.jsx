@@ -47,23 +47,23 @@ export default function Prediction() {
   };
 
   const dropdown = (key, list) => (
-    <p>
-      {key}:
+    <label className="field">
+      {key}
       <select value={form[key]} disabled={spin !== null} onChange={(e) => change(key, e.target.value)}>
         {list.map((x) => <option key={x}>{x}</option>)}
       </select>
-    </p>
+    </label>
   );
 
   return (
     <div>
-      <h2>🎰 Guess the Sales</h2>
+      <h2>Guess the Sales</h2>
       {dropdown("platform", filters.platforms)}
       {dropdown("genre", filters.genres)}
       {dropdown("publisher", filters.publishers)}
       {dropdown("year", filters.years)}
 
-      <button onClick={start} disabled={spin !== null}>▶ START</button>
+      <button onClick={start} disabled={spin !== null}>Start</button>
       <p>{message}</p>
 
       {spin !== null && <div className="result">{spin}</div>}

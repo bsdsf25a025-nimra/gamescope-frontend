@@ -1,78 +1,126 @@
-/* Every era has its own game font */
 @font-face { font-family: "Press Start"; src: url("./assets/fonts/press-start.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Bungee"; src: url("./assets/fonts/bungee.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Goldman"; src: url("./assets/fonts/goldman.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Orbitron"; src: url("./assets/fonts/orbitron.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Chakra"; src: url("./assets/fonts/chakra.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
-@font-face { font-family: "Chakra"; src: url("./assets/fonts/chakra-bold.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
 
-/* --game is the font, --k makes wide fonts smaller, --accent and --deep are the colours */
-:root { color-scheme: dark; --ink: #f3f1ff; --soft: #aeaac8; --line: #ffffff26; --panel: #12101cf2; --game: "Orbitron"; --k: 0.9; --accent: #d77bff; --deep: #3a49e0; --glow: #5b2bd080; }
-body[data-era="80s"] { --game: "Press Start"; --k: 0.66; --accent: #ffcf2e; --deep: #d92a17; --glow: #b3241a66; }
-body[data-era="90s"] { --game: "Bungee"; --k: 0.95; --accent: #62d6ff; --deep: #7b2df0; --glow: #6a25e080; }
-body[data-era="00s"] { --game: "Goldman"; --k: 1; --accent: #ff6b66; --deep: #b3121c; --glow: #b0141e73; }
-body[data-era="10s"] { --game: "Orbitron"; --k: 0.9; --accent: #d77bff; --deep: #3a49e0; --glow: #5b2bd080; }
+/* Shared layout. The look of each era is at the bottom */
+body { margin: 0; background: #1a1512; color: var(--ink); font-family: var(--text); }
+#root { position: relative; z-index: 1; border: 0; text-align: left; }
+h1, h2, h3, button, .menu a, .number { font-family: var(--game); font-weight: 700; letter-spacing: 0; }
+h2, h3, p, label { color: inherit; }
+h2 { font-size: 28px; line-height: 1.3; margin: 0 0 18px; }
+h3 { font-size: 20px; line-height: 1.4; margin: 30px 0 10px; }
+p { line-height: 1.55; max-width: 70ch; }
+a { color: inherit; }
 
-body { background: linear-gradient(115deg, #0b1028, #0f0d18 45%, #1c0c30) fixed; color: var(--ink); font-family: "Chakra", system-ui, sans-serif; font-weight: 500; }
-#root { position: relative; z-index: 1; border: 0; }
-h1, h2, h3, th, label, button, .menu a, .number { font-family: var(--game), "Chakra", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; }
-h1, h2, h3 { color: var(--ink); }
-h2 { font-size: calc(32px * var(--k)); line-height: 1.3; margin: 4px 0 16px; }
-h3 { font-size: calc(21px * var(--k)); line-height: 1.4; margin: 28px 0 10px; color: var(--accent); }
-a { color: var(--accent); }
-
-/* 3D room */
 .background-3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.8s; }
 .background-3d.ready { opacity: 1; }
-.background-3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #070b2199, #0000 42%, #14062699); }
+.background-3d::after { content: ""; position: absolute; inset: 0; background: #0000003d; }
 
-/* Title, year and shiny floor */
 .top { padding: 16px 16px 0; }
-.stage {
-  display: grid; grid-template-columns: 709fr 652fr; align-items: start; gap: 0 5%; padding: 24px 7% 14px; margin: 4px 0 16px; border-radius: 18px; overflow: hidden;
-  background: linear-gradient(#0000 55%, #07060d), radial-gradient(70% 110% at 50% 45%, var(--glow), #0000 75%), repeating-conic-gradient(from 0deg at 50% 62%, #ffffff0d 0 5deg, #0000 5deg 15deg), #0b0916;
-  box-shadow: 0 8px 24px #0007;
-}
-.stage h1 { margin: 0; line-height: 0; align-self: end; }
+.stage { display: grid; align-items: end; column-gap: 28px; padding: 22px 28px 0; background: var(--stage); overflow: hidden; }
+.stage { grid-template-columns: 709fr 652fr 120fr; }
+.stage h1 { margin: 0; line-height: 0; }
 .stage img { width: 100%; height: auto; display: block; }
-.stage .year { align-self: end; }
-.stage .tagline { grid-column: 1 / -1; margin-top: -18px; text-align: center; font-size: 17px; color: var(--soft); }
+.stage .tagline { grid-column: 1 / -1; margin: -6px 0 12px; font-size: 16px; color: var(--stage-ink); position: relative; }
 
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 16px; overflow-x: auto; box-shadow: 0 8px 24px #0005; }
-.top .panel { margin: 16px 0 0; padding: 16px 22px; }
-.top h3 { margin: 0 0 8px; }
-.time label { font-size: calc(20px * var(--k)); }
-.slider { display: flex; align-items: center; gap: 14px; max-width: 860px; margin: 6px auto 0; color: var(--soft); }
-.slider input { flex: 1; min-width: 0; padding: 0; height: 32px; accent-color: var(--accent); cursor: grab; }
-.genre-line { margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: var(--soft); }
-.genre-line span { display: inline-block; margin: 0 9px; color: var(--ink); }
-.genre-line i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.panel { background: var(--panel); padding: 24px 28px; margin: 14px 16px; overflow-x: auto; }
+.top .panel { margin: 14px 0 0; padding: 16px 28px; }
+.top h3 { margin-top: 0; }
+.time label { font-weight: 700; }
+.slider { display: flex; align-items: center; gap: 14px; margin: 4px 0 0; }
+.slider input { flex: 1; min-width: 0; padding: 0; margin: 0; height: 32px; accent-color: var(--accent); cursor: grab; }
+.genre-line { margin: 8px 0 0; font-size: 15px; max-width: none; }
+.genre-line span { display: inline-block; margin-right: 18px; }
+.genre-line i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; }
 
-/* Buttons and menu: the same glossy look as the letters */
-.menu { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 0 16px; }
-.menu a { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 9px 15px; text-decoration: none; font-size: calc(15px * var(--k)); line-height: 1.5; }
-.menu a:hover { border-color: var(--accent); }
-.menu a.active, button { background: linear-gradient(var(--accent), var(--deep) 62%, var(--deep)); color: #fff; text-shadow: 0 1px 2px #000a; border: 1px solid #ffffff70; }
-button { border-radius: 10px; cursor: pointer; }
-button:disabled { opacity: 0.45; cursor: default; }
-button, input, select { padding: 9px 14px; margin: 4px; font-size: 16px; }
-button { font-size: calc(15px * var(--k)); line-height: 1.5; }
-th { font-size: calc(15px * var(--k)); }
-input, select { font-family: inherit; color: var(--ink); background: #1d1a2b; border: 1px solid var(--line); border-radius: 10px; max-width: 100%; box-sizing: border-box; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu { display: flex; flex-wrap: wrap; }
+.menu a { text-decoration: none; font-size: 16px; line-height: 1.5; padding: 9px 16px; }
+button, input, select { font-size: 16px; padding: 8px 12px; margin: 4px 8px 4px 0; border-radius: 0; max-width: 100%; box-sizing: border-box; }
+input, select { font-family: inherit; color: var(--field-ink); background: var(--field); border: 1px solid var(--line); }
+button { background: var(--accent); color: var(--on-accent); border: 0; padding: 9px 20px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid var(--second); outline-offset: 2px; }
 
-.score { background: linear-gradient(#221e33, #151222); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; min-width: 128px; }
-.score .number { font-size: calc(29px * var(--k)); line-height: 1.6; letter-spacing: 0; color: var(--accent); }
+.scores { display: grid; grid-template-columns: 1.5fr 2fr 1fr 1fr 1fr; gap: 10px; }
+.score { padding: 14px 16px; background: var(--field); color: var(--field-ink); }
+.score .number { font-size: 30px; line-height: 1.5; }
 table { border-collapse: collapse; }
-th { color: var(--soft); padding: 8px; }
-td { padding: 9px 8px; border-top: 1px solid var(--line); }
-.panel img { max-width: 100%; border-radius: 12px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; }
+th { font-size: 14px; }
+td { border-top: 1px solid var(--line); }
+td:last-child, th:last-child { text-align: right; padding-right: 4px; font-variant-numeric: tabular-nums; }
+.panel img { max-width: 100%; }
+.field { display: grid; grid-template-columns: 110px minmax(0, 340px); align-items: center; margin-bottom: 4px; }
+.field::first-letter { text-transform: uppercase; }
+.result { font-family: var(--game); font-size: 52px; line-height: 1.3; margin-top: 24px; }
+.message { border-top: 1px solid var(--line); padding: 12px 0; }
+
+/* 1980s: an arcade screen. Black, square, pixel letters, an arrow shows where you are */
+body[data-era="80s"] { --game: "Press Start", monospace; --text: Consolas, "Courier New", monospace; --ink: #f2f2f2; --panel: #000; --stage: #000; --stage-ink: #ffcf2e; --accent: #ffcf2e; --on-accent: #000; --second: #e8341c; --line: #5a5a5a; --field: #000; --field-ink: #f2f2f2; }
+[data-era="80s"] .panel, [data-era="80s"] .stage { border: 4px solid #f2f2f2; }
+[data-era="80s"] .menu { background: #000; margin-top: 14px; border: 4px solid #f2f2f2; padding: 4px 8px; }
+[data-era="80s"] .menu a { color: #f2f2f2; font-size: 11px; line-height: 2; padding: 6px 10px; }
+[data-era="80s"] .menu a::before { content: ">"; visibility: hidden; margin-right: 4px; }
+[data-era="80s"] .menu a.active { color: #ffcf2e; }
+[data-era="80s"] .menu a.active::before, [data-era="80s"] .menu a:hover::before { visibility: visible; }
+[data-era="80s"] h2 { font-size: 20px; color: #ffcf2e; text-transform: uppercase; }
+[data-era="80s"] h3 { font-size: 13px; color: #ff6a50; text-transform: uppercase; }
+[data-era="80s"] button { font-size: 12px; line-height: 2; }
+[data-era="80s"] .score { padding: 0; }
+[data-era="80s"] .score .number { font-size: 17px; line-height: 2; color: #ffcf2e; }
+[data-era="80s"] .result { font-size: 34px; color: #ffcf2e; }
+
+/* 1990s: a home computer window. Grey, raised edges, blue title bars */
+body[data-era="90s"] { --game: Tahoma, Verdana, sans-serif; --text: Tahoma, Verdana, sans-serif; --ink: #000; --panel: #c3c3c3; --stage: #f4f1e4; --stage-ink: #3c1a5c; --accent: #000080; --on-accent: #fff; --second: #c2185b; --line: #808080; --field: #fff; --field-ink: #000; --up: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; --down: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf; }
+[data-era="90s"] .panel, [data-era="90s"] .stage, [data-era="90s"] button { box-shadow: var(--up); }
+[data-era="90s"] .panel { padding: 16px 20px 20px; }
+[data-era="90s"] h2, [data-era="90s"] .top h3, [data-era="90s"] .time label { display: block; background: #000080; color: #fff; font-size: 15px; line-height: 1.4; padding: 3px 8px; margin: -12px -16px 14px; }
+[data-era="90s"] h3 { font-size: 16px; }
+[data-era="90s"] .menu { margin-top: 14px; }
+[data-era="90s"] .menu a { background: #c3c3c3; color: #000; font-weight: 400; font-size: 15px; box-shadow: var(--up); }
+[data-era="90s"] .menu a.active { box-shadow: var(--down); font-weight: 700; background: #dcdcdc; }
+[data-era="90s"] button { background: #c3c3c3; color: #000; font-weight: 400; }
+[data-era="90s"] button:active { box-shadow: var(--down); }
+[data-era="90s"] input:not([type="range"]), [data-era="90s"] select, [data-era="90s"] .score { border: 0; box-shadow: var(--down); }
+
+/* 2000s: a console menu. Silver, one red strip, slanted headings */
+body[data-era="00s"] { --game: "Goldman", "Trebuchet MS", sans-serif; --text: "Trebuchet MS", Verdana, sans-serif; --ink: #22262b; --panel: #e4e7ea; --stage: #23272d; --stage-ink: #c9ced4; --accent: #c4161c; --on-accent: #fff; --second: #4b5563; --line: #a9b0b8; --field: #fff; --field-ink: #22262b; }
+[data-era="00s"] .stage { border-bottom: 10px solid #c4161c; }
+[data-era="00s"] .menu { background: #c4161c; padding: 0 12px; }
+[data-era="00s"] .menu a { color: #fff; font-weight: 400; font-size: 15px; padding: 10px 15px 12px; }
+[data-era="00s"] .menu a.active { background: #e4e7ea; color: #22262b; }
+[data-era="00s"] .menu a:hover:not(.active) { text-decoration: underline; text-underline-offset: 4px; }
+[data-era="00s"] .time { margin-top: 0; }
+[data-era="00s"] h2 { font-style: italic; font-weight: 400; font-size: 30px; }
+[data-era="00s"] h3 { font-weight: 400; color: #a51016; }
+[data-era="00s"] button { border-radius: 0 0 12px 0; font-weight: 400; }
+[data-era="00s"] .score { border-left: 5px solid #c4161c; }
+[data-era="00s"] .score .number { font-weight: 400; }
+
+/* 2010s: flat tiles. Solid colours, thin letters, nothing shiny */
+body[data-era="10s"] { --game: "Segoe UI", system-ui, sans-serif; --text: "Segoe UI", system-ui, sans-serif; --ink: #1b1b1b; --panel: #fff; --stage: #0067b0; --stage-ink: #fff; --accent: #0067b0; --on-accent: #fff; --second: #d24a12; --line: #c9c9c9; --field: #f1f1f1; --field-ink: #1b1b1b; }
+[data-era="10s"] .menu { background: #1b1b1b; padding: 0 12px; }
+[data-era="10s"] .menu a { color: #d6d6d6; font-weight: 400; }
+[data-era="10s"] .menu a.active { color: #fff; box-shadow: inset 0 -4px #0078d0; }
+[data-era="10s"] .menu a:hover { color: #fff; }
+[data-era="10s"] .time { margin-top: 0; }
+[data-era="10s"] h2 { font-weight: 300; font-size: 40px; }
+[data-era="10s"] h3, [data-era="10s"] button { font-weight: 600; }
+[data-era="10s"] .score { color: #fff; background: #0067b0; }
+[data-era="10s"] .score:nth-child(2) { background: #b33c0b; }
+[data-era="10s"] .score:nth-child(3) { background: #157347; }
+[data-era="10s"] .score:nth-child(4) { background: #444; }
+[data-era="10s"] .score:nth-child(5) { background: #8a1f4f; }
+[data-era="10s"] .score .number, [data-era="10s"] .result { font-weight: 300; }
 
 @media (max-width: 700px) {
-  .stage { grid-template-columns: 1fr; padding: 20px 18px 14px; }
-  .stage h1 { width: 86%; margin: 0 auto; }
-  .stage .year { width: 80%; margin: -12% auto 0; }
-  .stage .tagline { margin-top: -8px; font-size: 15px; }
+  .stage { grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 16px 16px 0; }
+  .stage .tagline { margin-top: 0; font-size: 14px; }
+  .panel, .top .panel { padding: 16px; }
+  .panel { margin: 14px 8px; }
+  .top { padding: 8px 8px 0; }
+  .scores { grid-template-columns: 1fr 1fr; }
+  .menu a { padding: 8px 10px; font-size: 14px; }
+  .field { grid-template-columns: 90px minmax(0, 1fr); }
+  th, td { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-.result { font-size: 52px; line-height: 1.3; margin-top: 28px; color: var(--accent); }

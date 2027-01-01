@@ -52,14 +52,14 @@ export default function Compare() {
     <div>
       <h2>Compare Games</h2>
       <GamePicker label="Game 1" value={first} onChange={setFirst} />
-      <b> VS </b>
+      <b> vs </b>
       <GamePicker label="Game 2" value={second} onChange={setSecond} />
       <button onClick={compare}>Compare</button>
       <p>{message}</p>
 
       {a && b && (
         <>
-          <h3>{a.Name} 🆚 {b.Name}</h3>
+          <h3>{a.Name} vs {b.Name}</h3>
           {regions.map(([key, name]) => {
             const max = Math.max(a[key], b[key]) || 1;
             return (
@@ -67,8 +67,8 @@ export default function Compare() {
                 <b>{name}</b>
                 {[a, b].map((g, i) => (
                   <div key={i}>
-                    <div style={{ width: `${(g[key] / max) * 60}%`, height: 14, background: i ? "#f97316" : "#6366f1" }} />
-                    <small>{g.Name}: {g[key]} M {g[key] === max && a[key] !== b[key] ? "🏆" : ""}</small>
+                    <div style={{ width: `${(g[key] / max) * 60}%`, height: 14, background: i ? "var(--second)" : "var(--accent)" }} />
+                    <small>{g.Name}: {g[key]} M {g[key] === max && a[key] !== b[key] ? "(winner)" : ""}</small>
                   </div>
                 ))}
               </div>

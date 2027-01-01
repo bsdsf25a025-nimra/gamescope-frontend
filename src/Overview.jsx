@@ -50,7 +50,7 @@ export default function Overview() {
   return (
     <div>
       <h2>Scoreboard</h2>
-      <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+      <div className="scores">
         <Score label="Games" value={summary.total_games} />
         <Score label="Sales (million)" value={summary.total_sales} />
         <Score label="Platforms" value={summary.platforms} />
@@ -75,7 +75,7 @@ export default function Overview() {
           <XAxis dataKey="Name" hide />
           <YAxis stroke="currentColor" />
           <Tooltip contentStyle={{ color: "#000" }} />
-          <Bar dataKey="Global_Sales" fill="currentColor" />
+          <Bar dataKey="Global_Sales" fill="var(--accent)" />
         </BarChart>
       </ResponsiveContainer>
     </div>
