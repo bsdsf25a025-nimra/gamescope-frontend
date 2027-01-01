@@ -3,6 +3,11 @@
 ## Project Overview
 This project explores global video game sales trends from **1980 to 2016** using Python (`pandas`, `matplotlib`, and `seaborn`). It covers regional performance, top genres, platforms, publishers, and the relationship between critic scores and global sales.
 
+## Links
+- **Live website:** https://gamescope-omega.vercel.app
+- **Live API:** https://gamescope-backend.vercel.app/docs
+- **Backend repository:** https://github.com/syedarameesha1004/gamescope-backend
+
 ## Key Insights
 - **Total Games Analyzed:** 16,443
 - **Total Global Sales:** 8,818.56 million units
@@ -31,3 +36,48 @@ This project explores global video game sales trends from **1980 to 2016** using
 8. `08_critic_vs_sales.png` – Critic Score vs Global Sales
 9. `09_correlation_heatmap.png` – Correlation Heatmap of Numeric Features
 10. `10_top10_games.png` – Top 10 Best-Selling Video Games Globally
+
+## Screenshots
+Home page:
+
+![Home page](screenshots/home.png)
+
+Time machine set to 1985:
+
+![Website in 1985](screenshots/1985.png)
+
+Overview, with the time machine set to 2016:
+
+![Overview page](screenshots/overview.png)
+
+Comparing two games:
+
+![Compare page](screenshots/compare.png)
+
+Chatbot answering a question about games:
+
+![Chatbot page](screenshots/chatbot.png)
+
+## Run it on your computer
+You need [Node.js](https://nodejs.org). In the project folder, run:
+
+```
+npm install
+npm run dev
+```
+
+Then open the address it shows, usually http://localhost:5173. The website gets its data from the live API.
+
+## The 3D Game Room
+The background is a 3D room made with Three.js. Move the time machine slider to a year, and that year's best-selling games stand on the shelves. The room, title and colours change for the 80s, 90s, 00s and 10s.
+
+- The room is drawn again only when something changes, so it does not keep the computer busy.
+- If a computer cannot draw 3D, the website still works with a normal background.
+- The game covers are our own designs, not the real ones. Credits for the free files are in [CREDITS.txt](src/assets/room/CREDITS.txt).
+- [tools/make-letters](tools/make-letters/README.md) explains how the 3D letters were made.
+
+## Team
+| Person | Work |
+| :--- | :--- |
+| Rameesha Fatima | Backend API, data cleaning, model, chatbot and 3D design |
+| Nimra Muaz | First version of the website, its pages, charts and time machine |
