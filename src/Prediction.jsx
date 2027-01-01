@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const API = import.meta.env.VITE_API_URL || "https://gamescope-backend.vercel.app";
 
 export default function Prediction() {
-  const [filters, setFilters] = useState({ genres: [], platforms: [], publishers: [] });
+  const [filters, setFilters] = useState({ genres: [], platforms: [], publishers: [], years: [] });
   const [form, setForm] = useState({ platform: "PS4", genre: "Action", publisher: "Nintendo", year: 2015 });
   const [result, setResult] = useState(null);
   const [spin, setSpin] = useState(null);
@@ -61,15 +61,15 @@ export default function Prediction() {
       {dropdown("platform", filters.platforms)}
       {dropdown("genre", filters.genres)}
       {dropdown("publisher", filters.publishers)}
-      <p>year: <input type="number" value={form.year} disabled={spin !== null} onChange={(e) => change("year", e.target.value)} /></p>
+      {dropdown("year", filters.years)}
 
       <button onClick={start} disabled={spin !== null}>▶ START</button>
       <p>{message}</p>
 
-      {spin !== null && <div style={{ fontSize: 48 }}>{spin}</div>}
+      {spin !== null && <div className="result">{spin}</div>}
       {spin === null && result && (
         <>
-          <div style={{ fontSize: 48 }}>{result.predicted_sales}</div>
+          <div className="result">{result.predicted_sales}</div>
           <p>{result.unit}</p>
           <p><small>{result.note}</small></p>
         </>

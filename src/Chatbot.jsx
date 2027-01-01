@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const API = import.meta.env.VITE_API_URL || "https://gamescope-backend.vercel.app";
 
-const box = { border: "3px solid currentColor", borderRadius: 16, padding: 12, margin: 12, textAlign: "left" };
+const box = { border: "1px solid var(--line)", borderRadius: 16, padding: 12, margin: 12, textAlign: "left" };
 
 export default function Chatbot() {
   const [question, setQuestion] = useState("");

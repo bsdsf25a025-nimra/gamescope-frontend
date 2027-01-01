@@ -21,19 +21,21 @@ const pages = [
 export default function App() {
   return (
     <BrowserRouter>
-      <h1>GameScope</h1>
-      <TimeMachine />
-      <nav style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap" }}>
-        {pages.map(([path, name]) => (
-          <NavLink key={path} to={path}>{name}</NavLink>
-        ))}
-      </nav>
+      <TimeMachine>
+        <nav className="menu">
+          {pages.map(([path, name]) => (
+            <NavLink key={path} to={path}>{name}</NavLink>
+          ))}
+        </nav>
+      </TimeMachine>
 
-      <Routes>
-        {pages.map(([path, name, page]) => (
-          <Route key={path} path={path} element={page} />
-        ))}
-      </Routes>
+      <main className="panel">
+        <Routes>
+          {pages.map(([path, , page]) => (
+            <Route key={path} path={path} element={page} />
+          ))}
+        </Routes>
+      </main>
     </BrowserRouter>
   );
 }

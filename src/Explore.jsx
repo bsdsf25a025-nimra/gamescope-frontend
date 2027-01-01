@@ -9,7 +9,7 @@ const getJson = async (path) => {
 };
 
 export default function Explore() {
-  const [filters, setFilters] = useState({ genres: [], platforms: [], publishers: [] });
+  const [filters, setFilters] = useState({ genres: [], platforms: [], publishers: [], years: [] });
   const [query, setQuery] = useState({ search: "", genre: "", platform: "", publisher: "", year: "", page: 1 });
   const [data, setData] = useState(null);
   const [size, setSize] = useState(1);
@@ -50,7 +50,7 @@ export default function Explore() {
       {dropdown("genre", filters.genres, "genres")}
       {dropdown("platform", filters.platforms, "platforms")}
       {dropdown("publisher", filters.publishers, "publishers")}
-      <input type="number" placeholder="Year" value={query.year} onChange={(e) => change("year", e.target.value)} />
+      {dropdown("year", filters.years, "years")}
 
       {error && <p>Could not load data: {error}</p>}
       {!data ? <p>Loading...</p> : (

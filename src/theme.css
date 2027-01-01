@@ -1,21 +1,78 @@
-body h1, body h2, body h3, body p, body b, body td, body th, body nav a { color: inherit; }
+/* Every era has its own game font */
+@font-face { font-family: "Press Start"; src: url("./assets/fonts/press-start.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Bungee"; src: url("./assets/fonts/bungee.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Goldman"; src: url("./assets/fonts/goldman.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("./assets/fonts/orbitron.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chakra"; src: url("./assets/fonts/chakra.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Chakra"; src: url("./assets/fonts/chakra-bold.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
 
-/* 1980s: pixel aur neon */
-body[data-era="80s"] { background: #000; color: #39ff14; font-family: "Courier New", monospace; }
-body[data-era="80s"] h1 { color: #ff00cc; text-shadow: 4px 4px 0 #00e5ff; }
-body[data-era="80s"] button { background: #000; color: #39ff14; border: 3px solid #39ff14; }
+/* --game is the font, --k makes wide fonts smaller, --accent and --deep are the colours */
+:root { color-scheme: dark; --ink: #f3f1ff; --soft: #aeaac8; --line: #ffffff26; --panel: #12101cf2; --game: "Orbitron"; --k: 0.9; --accent: #d77bff; --deep: #3a49e0; --glow: #5b2bd080; }
+body[data-era="80s"] { --game: "Press Start"; --k: 0.66; --accent: #ffcf2e; --deep: #d92a17; --glow: #b3241a66; }
+body[data-era="90s"] { --game: "Bungee"; --k: 0.95; --accent: #62d6ff; --deep: #7b2df0; --glow: #6a25e080; }
+body[data-era="00s"] { --game: "Goldman"; --k: 1; --accent: #ff6b66; --deep: #b3121c; --glow: #b0141e73; }
+body[data-era="10s"] { --game: "Orbitron"; --k: 0.9; --accent: #d77bff; --deep: #3a49e0; --glow: #5b2bd080; }
 
-/* 1990s: 16-bit */
-body[data-era="90s"] { background: #2b1a6f; color: #ffe600; font-family: "Trebuchet MS", sans-serif; }
-body[data-era="90s"] h1 { color: #ff5a36; text-shadow: 3px 3px 0 #000; }
-body[data-era="90s"] button { background: #ff5a36; color: #fff; border: 3px solid #000; }
+body { background: linear-gradient(115deg, #0b1028, #0f0d18 45%, #1c0c30) fixed; color: var(--ink); font-family: "Chakra", system-ui, sans-serif; font-weight: 500; }
+#root { position: relative; z-index: 1; border: 0; }
+h1, h2, h3, th, label, button, .menu a, .number { font-family: var(--game), "Chakra", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; }
+h1, h2, h3 { color: var(--ink); }
+h2 { font-size: calc(32px * var(--k)); line-height: 1.3; margin: 4px 0 16px; }
+h3 { font-size: calc(21px * var(--k)); line-height: 1.4; margin: 28px 0 10px; color: var(--accent); }
+a { color: var(--accent); }
 
-/* 2000s: shiny */
-body[data-era="00s"] { background: linear-gradient(180deg, #bfe6ff, #3b82c4) fixed; color: #06243d; font-family: Verdana, sans-serif; }
-body[data-era="00s"] button { background: linear-gradient(#fff, #7cc4ff); color: #06243d; border: 1px solid #1d5c96; border-radius: 20px; }
+/* 3D room */
+.background-3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.8s; }
+.background-3d.ready { opacity: 1; }
+.background-3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #070b2199, #0000 42%, #14062699); }
 
-/* 2010s: clean */
-body[data-era="10s"] { background: #f8fafc; color: #1e293b; font-family: system-ui, sans-serif; }
-body[data-era="10s"] button { background: #6366f1; color: #fff; border: 0; border-radius: 6px; }
+/* Title, year and shiny floor */
+.top { padding: 16px 16px 0; }
+.stage {
+  display: grid; grid-template-columns: 709fr 652fr; align-items: start; gap: 0 5%; padding: 24px 7% 14px; margin: 4px 0 16px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(#0000 55%, #07060d), radial-gradient(70% 110% at 50% 45%, var(--glow), #0000 75%), repeating-conic-gradient(from 0deg at 50% 62%, #ffffff0d 0 5deg, #0000 5deg 15deg), #0b0916;
+  box-shadow: 0 8px 24px #0007;
+}
+.stage h1 { margin: 0; line-height: 0; align-self: end; }
+.stage img { width: 100%; height: auto; display: block; }
+.stage .year { align-self: end; }
+.stage .tagline { grid-column: 1 / -1; margin-top: -18px; text-align: center; font-size: 17px; color: var(--soft); }
 
-button, input, select { padding: 8px 12px; margin: 4px; font: inherit; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 16px; overflow-x: auto; box-shadow: 0 8px 24px #0005; }
+.top .panel { margin: 16px 0 0; padding: 16px 22px; }
+.top h3 { margin: 0 0 8px; }
+.time label { font-size: calc(20px * var(--k)); }
+.slider { display: flex; align-items: center; gap: 14px; max-width: 860px; margin: 6px auto 0; color: var(--soft); }
+.slider input { flex: 1; min-width: 0; padding: 0; height: 32px; accent-color: var(--accent); cursor: grab; }
+.genre-line { margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: var(--soft); }
+.genre-line span { display: inline-block; margin: 0 9px; color: var(--ink); }
+.genre-line i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+
+/* Buttons and menu: the same glossy look as the letters */
+.menu { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 0 16px; }
+.menu a { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 9px 15px; text-decoration: none; font-size: calc(15px * var(--k)); line-height: 1.5; }
+.menu a:hover { border-color: var(--accent); }
+.menu a.active, button { background: linear-gradient(var(--accent), var(--deep) 62%, var(--deep)); color: #fff; text-shadow: 0 1px 2px #000a; border: 1px solid #ffffff70; }
+button { border-radius: 10px; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+button, input, select { padding: 9px 14px; margin: 4px; font-size: 16px; }
+button { font-size: calc(15px * var(--k)); line-height: 1.5; }
+th { font-size: calc(15px * var(--k)); }
+input, select { font-family: inherit; color: var(--ink); background: #1d1a2b; border: 1px solid var(--line); border-radius: 10px; max-width: 100%; box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.score { background: linear-gradient(#221e33, #151222); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; min-width: 128px; }
+.score .number { font-size: calc(29px * var(--k)); line-height: 1.6; letter-spacing: 0; color: var(--accent); }
+table { border-collapse: collapse; }
+th { color: var(--soft); padding: 8px; }
+td { padding: 9px 8px; border-top: 1px solid var(--line); }
+.panel img { max-width: 100%; border-radius: 12px; }
+
+@media (max-width: 700px) {
+  .stage { grid-template-columns: 1fr; padding: 20px 18px 14px; }
+  .stage h1 { width: 86%; margin: 0 auto; }
+  .stage .year { width: 80%; margin: -12% auto 0; }
+  .stage .tagline { margin-top: -8px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.result { font-size: 52px; line-height: 1.3; margin-top: 28px; color: var(--accent); }
