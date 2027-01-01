@@ -38,23 +38,23 @@ This project explores global video game sales trends from **1980 to 2016** using
 10. `10_top10_games.png` – Top 10 Best-Selling Video Games Globally
 
 ## Screenshots
-Home page:
-
-![Home page](screenshots/home.png)
-
-Time machine set to 1985:
+1980s design, with the time machine set to 1985:
 
 ![Website in 1985](screenshots/1985.png)
 
-Overview, with the time machine set to 2016:
+1990s design, with the time machine set to 1994:
+
+![Website in 1994](screenshots/1994.png)
+
+Overview page in the 2000s design, with the time machine set to 2003:
 
 ![Overview page](screenshots/overview.png)
 
-Comparing two games:
+Comparing Wii Sports and Mario Kart Wii, in the 2010s design:
 
 ![Compare page](screenshots/compare.png)
 
-Chatbot answering a question about games:
+Chatbot answering a question about "rio" games, in the 2010s design:
 
 ![Chatbot page](screenshots/chatbot.png)
 
