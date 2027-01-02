@@ -10,7 +10,7 @@ const getJson = async (path) => {
 
 export default function Explore() {
   const [filters, setFilters] = useState({ genres: [], platforms: [], publishers: [], years: [] });
-  const [query, setQuery] = useState({ search: "", genre: "", platform: "", publisher: "", year: "", page: 1 });
+  const [query, setQuery] = useState({ search: "", genre: "", platform: "", publisher: "", year: "", sort: "", order: "", page: 1 });
   const [data, setData] = useState(null);
   const [size, setSize] = useState(1);
   const [error, setError] = useState("");
@@ -36,6 +36,25 @@ export default function Explore() {
   const change = (key, value) => setQuery({ ...query, [key]: value, page: 1 });
   const pages = data ? Math.max(1, Math.ceil(data.total / size)) : 1;
 
+  // First click: names from A, years and sales from the biggest. Next click: the other way round
+  const sortBy = (key) => {
+    const first = key === "Name" ? "asc" : "desc";
+    const other = first === "asc" ? "desc" : "asc";
+    setQuery({ ...query, sort: key, order: query.sort === key && query.order === first ? other : first, page: 1 });
+  };
+
+  const heading = (key, label) => {
+    const on = query.sort === key;
+    const up = query.order === "asc";
+    return (
+      <th aria-sort={!on ? "none" : up ? "ascending" : "descending"}>
+        <button className="sort" onClick={() => sortBy(key)}>
+          {label}<span aria-hidden="true">{on ? (up ? "\u25B2" : "\u25BC") : ""}</span>
+        </button>
+      </th>
+    );
+  };
+
   const dropdown = (key, list, label) => (
     <select value={query[key]} onChange={(e) => change(key, e.target.value)}>
       <option value="">All {label}</option>
@@ -58,7 +77,14 @@ export default function Explore() {
           <p>{data.total} games found</p>
           <table width="100%">
             <thead>
-              <tr><th>Name</th><th>Platform</th><th>Year</th><th>Genre</th><th>Publisher</th><th>Sales (M)</th></tr>
+              <tr>
+                {heading("Name", "Name")}
+                <th>Platform</th>
+                {heading("Year_of_Release", "Year")}
+                <th>Genre</th>
+                <th>Publisher</th>
+                {heading("Global_Sales", "Sales (M)")}
+              </tr>
             </thead>
             <tbody>
               {data.games.map((g, i) => (
