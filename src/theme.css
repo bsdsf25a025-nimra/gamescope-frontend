@@ -124,3 +124,37 @@ body[data-era="10s"] { --game: "Segoe UI", system-ui, sans-serif; --text: "Segoe
   th, td { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Keep the menu and the slider in the same place in every era, so nothing jumps while you drag */
+.stage, .menu, .top .panel { box-sizing: border-box; }
+body[data-era] .stage { border: 4px solid var(--edge, var(--stage)); }
+body[data-era="80s"] { --edge: #f2f2f2; }
+.stage .tagline { height: 24px; line-height: 24px; white-space: nowrap; overflow: hidden; }
+body[data-era] .menu { height: 64px; margin: 0; padding-top: 14px; padding-bottom: 0; align-items: stretch; }
+body[data-era="80s"] .menu, body[data-era="90s"] .menu { height: 50px; margin-top: 14px; padding-top: 0; }
+body[data-era="80s"] .menu { border: 0; box-shadow: inset 0 0 0 4px #f2f2f2; }
+body[data-era] .menu a { display: flex; align-items: center; padding-block: 0; }
+body[data-era] .top .time { margin-top: 0; padding-top: 22px; border-width: 4px; }
+body[data-era="80s"] .top .time, body[data-era="90s"] .top .time { margin-top: 14px; padding-top: 4px; }
+body[data-era="90s"] .top .time { padding-top: 8px; }
+body[data-era="00s"] .top .time, body[data-era="10s"] .top .time { padding-top: 22px; }
+body[data-era] .time label { display: block; height: 28px; line-height: 28px; padding-block: 0; margin-top: 0; margin-bottom: 8px; }
+body[data-era="90s"] .time label { height: 24px; line-height: 24px; margin: -4px -16px 16px; }
+
+@media (max-width: 900px) {
+  /* Four buttons in the first row and three in the second, in every era */
+  body[data-era] .menu { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; height: 98px; padding: 14px 0 0; }
+  body[data-era="80s"] .menu, body[data-era="90s"] .menu { height: 84px; padding: 0; }
+  body[data-era] .menu a { justify-content: center; padding: 0; font-size: 14px; line-height: 1; }
+  body[data-era="80s"] .menu a { font-family: var(--text); font-weight: 700; font-size: 13px; }
+  body[data-era="80s"] .menu a::before { display: none; }
+  body[data-era="80s"] .menu a.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  body[data-era="00s"] .menu a { font-size: 12px; }
+}
+@media (max-width: 700px) { .stage .tagline { font-size: 13px; } }
+
+/* Table headings that sort, and the list of recommendations */
+body[data-era] .sort { background: none; color: inherit; border: 0; border-radius: 0; box-shadow: none; margin: 0; padding: 4px 0; font: inherit; text-align: inherit; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.sort span { display: inline-block; width: 18px; text-align: right; }
+.panel ol { padding-left: 24px; max-width: 70ch; line-height: 1.55; }
+.panel li { margin-bottom: 10px; }
